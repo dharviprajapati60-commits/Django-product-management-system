@@ -1,0 +1,149 @@
+```html
+{% extends 'base.html' %}
+{% block title %}
+{{ title|default:"Add Product" }}
+{% endblock %}
+{% block content %}
+
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">
+                    {{ title|default:"Add Product" }}
+                </h3>
+            </div>
+
+            <div class="card-body">
+                <!-- Form Errors -->
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                        <p class="mb-0">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <!-- Product Name -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Product Name
+                        </label>
+                        {{ form.product_name }}
+                        <div class="text-danger">
+                            {{ form.product_name.errors }}
+                        </div>
+                    </div>
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Category
+                        </label>
+                        {{ form.category }}
+                        <div class="text-danger">
+                            {{ form.category.errors }}
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Price
+                        </label>
+                        {{ form.price }}
+                        <div class="text-danger">
+                            {{ form.price.errors }}
+                        </div>
+                    </div>
+
+                    <!-- Quantity -->
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Quantity
+                        </label>
+                        {{ form.quantity }}
+                        <div class="text-danger">
+                            {{ form.quantity.errors }}
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Description
+                        </label>
+                        {{ form.description }}
+                        <div class="text-danger">
+                            {{ form.description.errors }}
+                        </div>
+                    </div>
+
+                    <!-- Image -->
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Product Image
+                        </label>
+                        {{ form.image }}
+                        <div class="text-danger">
+                            {{ form.image.errors }}
+                        </div>
+                    </div>
+
+                    <!-- Image Preview -->
+
+                    <div class="mb-3">
+                        {% if form.instance.image %}
+                        <img id="preview"
+                             src="{{ form.instance.image.url }}"
+                             class="img-thumbnail"
+                             style="max-width:250px;">
+                        {% else %}
+                        <img id="preview"
+                             src=""
+                             class="img-thumbnail"
+                             style="display:none; max-width:250px;">
+                        {% endif %}
+                    </div>
+
+                    <!-- Button -->
+                    <button type="submit"
+                            class="btn btn-success">
+                        {{ title|default:"Save Product" }}
+                    </button>
+
+                    <a href="{% url 'product_list' %}"
+                       class="btn btn-secondary">
+                        Back
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    const imageInput = document.getElementById("id_image");
+    const preview = document.getElementById("preview");
+    if(imageInput){
+        imageInput.addEventListener("change", function(e){
+            const file = e.target.files[0];
+            if(file){
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+```
